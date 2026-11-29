@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Medical Assistant — Clinical Intelligence Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="shell">
+        <!-- Enterprise Left Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="logo-row">
+                    <div class="logo-mark" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14M5 12h14"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="logo-name">Medical Assistant</div>
+                        <div class="logo-tag">Clinical Intelligence</div>
+                    </div>
+                </div>
+
+                <button type="button" id="newChat" class="new-chat-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                    New Consultation
+                </button>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-label">Active Pipelines</div>
+                <div class="pipeline-list">
+                    <div class="pipeline-item">
+                        <span class="pipe-dot teal"></span>
+                        <div>
+                            <div class="pipe-title">Medical Knowledge Base</div>
+                            <div class="pipe-sub">Pinecone Vector RAG (2002)</div>
+                        </div>
+                    </div>
+                    <div class="pipeline-item">
+                        <span class="pipe-dot blue"></span>
+                        <div>
+                            <div class="pipe-title">Clinical Web Search</div>
+                            <div class="pipe-sub">Tavily Real-Time Guidance</div>
+                        </div>
+                    </div>
+                    <div class="pipeline-item">
+                        <span class="pipe-dot violet"></span>
+                        <div>
+                            <div class="pipe-title">Multimodal Triage</div>
+                            <div class="pipe-sub">Vision &amp; Whisper Voice</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="token-box">
+                    <label for="token" class="token-label">API Access Token</label>
+                    <input id="token" type="password" placeholder="Optional Bearer token">
+                </div>
+                <div class="compliance-note">
+                    Educational &amp; triage support only. Not a substitute for licensed clinical care.
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="workspace">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" id="menuToggle" class="icon-btn mobile-only" aria-label="Toggle sidebar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                    </button>
+                    <span class="workspace-title">Medical Consultation</span>
+                    <span id="status" class="status-badge">Connecting…</span>
+                </div>
+                <div class="topbar-right">
+                    <span class="emergency-pill">
+                        <span class="pulse-dot"></span>
+                        Emergency? Call 911
+                    </span>
+                </div>
+            </header>
+
+            <section id="messages" class="messages" aria-live="polite">
+                <div class="welcome-hero" id="welcomeHero">
+                    <div class="hero-icon">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <h2>How can I help with your health question?</h2>
+                    <p>Ask about symptoms, attach a photo for visual observation, or use voice input. Responses combine historical medical reference with current clinical web guidance.</p>
+
+                    <div class="starter-grid">
+                        <button type="button" class="starter-card" data-prompt="What are common causes of a persistent dry cough lasting more than two weeks?">
+                            <div class="starter-title">Symptom Evaluation</div>
+                            <div class="starter-desc">Explore potential causes of a persistent dry cough &amp; red flags</div>
+                        </button>
+                        <button type="button" class="starter-card" data-prompt="When should an adult fever be evaluated by a clinician or urgent care?">
+                            <div class="starter-title">Urgent vs. Routine Care</div>
+                            <div class="starter-desc">Understand fever thresholds and when to seek care</div>
+                        </button>
+                        <button type="button" class="starter-card" data-prompt="What are the early warning signs of dehydration and how is it managed?">
+                            <div class="starter-title">Clinical Guidance</div>
+                            <div class="starter-desc">Recognize early dehydration signs and safe next steps</div>
+                        </button>
+                        <button type="button" class="starter-card" data-prompt="What questions should I prepare before seeing a doctor for recurring headaches?">
+                            <div class="starter-title">Visit Preparation</div>
+                            <div class="starter-desc">Prepare key symptom details for your clinician appointment</div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Composer Area -->
+            <div class="composer-wrap">
+                <div id="preview" class="preview-bar" hidden>
+                    <img id="thumbnail" alt="Selected image">
+                    <div class="preview-info">
+                        <span class="preview-name">Image attached for visual analysis</span>
+                        <span class="preview-sub">PNG / JPEG / WebP</span>
+                    </div>
+                    <button id="remove" type="button" class="remove-btn">Remove</button>
+                </div>
+
+                <form id="chatForm" class="composer">
+                    <textarea id="message" placeholder="Ask a clinical question, describe symptoms, or attach an image…" rows="1" required maxlength="4000"></textarea>
+                    <div class="composer-bar">
+                        <div class="composer-tools">
+                            <label class="tool-btn" for="image" title="Attach image">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                                <span>Attach</span>
+                            </label>
+                            <input id="image" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+                            <button class="tool-btn" id="camera" type="button" title="Capture photo">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                <span>Camera</span>
+                            </button>
+
+                            <button class="tool-btn" id="mic" type="button" title="Voice input">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                <span id="micLabel">Voice</span>
+                            </button>
+
+                            <button class="tool-btn" id="listen" type="button" title="Read last response aloud">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                                <span>Read Aloud</span>
+                            </button>
+                        </div>
+
+                        <button id="send" class="send-btn" type="submit" aria-label="Send message">
+                            <span>Send</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                </form>
+                <div class="composer-footnote">Medical Assistant can make mistakes. Always verify critical clinical information with a qualified healthcare professional.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Modal -->
+    <div id="cameraModal" class="camera-modal" hidden>
+        <div class="camera-dialog">
+            <div class="camera-header">
+                <span>Capture Clinical Image</span>
+                <button id="closeCamera" type="button" class="close-x">×</button>
+            </div>
+            <video id="video" autoplay playsinline hidden></video>
+            <div id="cameraActions" class="camera-footer" hidden>
+                <button id="snap" type="button" class="send-btn">Capture Photo</button>
+            </div>
+        </div>
+    </div>
+    <canvas id="canvas" hidden></canvas>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
