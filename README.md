@@ -6,6 +6,12 @@ An agentic, multimodal medical education and triage assistant built with **FastA
 
 ---
 
+## Demo
+
+![Medical Assistant Demo](assets/Demo.gif)
+
+---
+
 ## Features
 
 - **Agentic RAG Workflow (LangGraph):** Retrieves relevant excerpts from Pinecone and dynamically routes to Tavily web search when KB confidence is low or a query asks for current clinical guidance.
